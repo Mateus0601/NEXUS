@@ -1,0 +1,248 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic Dark Dashboard Design System */
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 240 10% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 10% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 187 94% 43%;
+    --primary-foreground: 240 10% 4%;
+
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 240 6% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 187 94% 43%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 76% 45%;
+    --success-foreground: 240 10% 4%;
+
+    --warning: 45 93% 47%;
+    --warning-foreground: 240 10% 4%;
+
+    --border: 240 6% 18%;
+    --input: 240 6% 18%;
+    --ring: 187 94% 43%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 240 10% 5%;
+    --sidebar-foreground: 215 20% 65%;
+    --sidebar-primary: 187 94% 43%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 240 6% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 240 6% 15%;
+    --sidebar-ring: 187 94% 43%;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(187 94% 43%) 0%, hsl(200 94% 50%) 100%);
+    --gradient-surface: linear-gradient(180deg, hsl(240 10% 8%) 0%, hsl(240 10% 6%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(187 94% 43% / 0.15) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(187 94% 43% / 0.1);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
+    --shadow-elevated: 0 8px 32px hsl(0 0% 0% / 0.5);
+  }
+
+  /* Force dark mode - dark-first approach */
+  .dark,
+  :root {
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--gradient-surface);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(187 94% 43% / 0.3), 0 0 40px hsl(187 94% 43% / 0.1);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(187 94% 43% / 0.5);
+  }
+
+  .glass {
+    background: hsl(240 10% 8% / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(240 6% 18% / 0.5);
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(187 94% 43% / 0.3), transparent 50%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @keyframes shrink {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes gradient-flow {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes text-glow-pulse {
+    0%, 100% {
+      text-shadow:
+        0 0 10px hsl(187 94% 43% / 0.5),
+        0 0 20px hsl(187 94% 43% / 0.3),
+        0 0 30px hsl(187 94% 43% / 0.2);
+    }
+    50% {
+      text-shadow:
+        0 0 20px hsl(187 94% 43% / 0.8),
+        0 0 30px hsl(187 94% 43% / 0.5),
+        0 0 40px hsl(187 94% 43% / 0.3);
+    }
+  }
+
+  /* Text Reveal Animation - Scan Line Effect */
+  @keyframes scan-reveal {
+    0% {
+      width: 0%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  @keyframes scan-line {
+    0% {
+      left: 0%;
+      opacity: 1;
+    }
+    90% {
+      left: 100%;
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes text-glow-in {
+    0% {
+      opacity: 0.3;
+      text-shadow: none;
+    }
+    100% {
+      opacity: 1;
+      text-shadow: 0 0 10px hsl(187 94% 43% / 0.5);
+    }
+  }
+
+  .animated-tagline {
+    position: relative;
+    display: inline-block;
+    color: hsl(215 20% 65%);
+    font-weight: 400;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    overflow: hidden;
+  }
+
+  .animated-tagline::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    color: hsl(187 94% 43%);
+    text-shadow: 0 0 10px hsl(187 94% 43% / 0.5);
+    overflow: hidden;
+    white-space: nowrap;
+    animation: scan-reveal 1.5s ease-out 0.3s forwards;
+  }
+
+  .animated-tagline::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background: hsl(187 94% 43%);
+    box-shadow: 0 0 8px hsl(187 94% 43%), 0 0 15px hsl(187 94% 43% / 0.5);
+    animation: scan-line 1.5s ease-out 0.3s forwards;
+  }
+
+  /* Fade in up animation */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+  }
+}
